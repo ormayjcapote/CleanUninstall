@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleanUninstall — Desinstalador completo para macOS</title>
+  <meta name="description" content="Desinstala aplicaciones de macOS por completo sin dejar rastros, cachés, preferencias ni dependencias." />
+  <link rel="icon" type="image/png" href="images/icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="images/icon.png" alt="CleanUninstall" />
+        <span>CleanUninstall</span>
+      </div>
+      <div class="nav-actions">
+        <button id="langToggle" class="lang-btn" type="button">EN / ES</button>
+        <a class="btn btn-secondary" href="https://github.com/ormayjcapote/CleanUninstall" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <img class="hero-icon" src="images/icon.png" alt="CleanUninstall Icon" />
+      <h1 data-i18n="heroTitle">Desinstala apps en macOS sin dejar rastros</h1>
+      <p data-i18n="heroSub">
+        Escanea y elimina el paquete .app junto con cachés, preferencias, contenedores, recibos, agentes y daemons en segundo plano de forma rápida y segura.
+      </p>
+      <div class="cta-group">
+        <a class="btn btn-primary" href="https://github.com/ormayjcapote/CleanUninstall/releases/latest" data-i18n="downloadBtn">
+          Descargar CleanUninstall (.DMG)
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/ormayjcapote/CleanUninstall" target="_blank" rel="noopener" data-i18n="sourceBtn">
+          Ver código fuente
+        </a>
+      </div>
+      <div class="meta-note" data-i18n="metaNote">macOS 13.0 Ventura o superior • Código abierto (MIT) • Gratis</div>
+    </section>
+
+    <div class="screenshot-wrap">
+      <img src="images/screenshot.png" alt="CleanUninstall macOS App Screenshot" />
+    </div>
+
+    <h2 class="section-title" data-i18n="featuresTitle">Diseñada para una limpieza profunda y segura</h2>
+    <section class="features-grid">
+      <article class="card">
+        <h3 data-i18n="f1Title">Escaneo profundo de rastros</h3>
+        <p data-i18n="f1Desc">Detecta Application Support, Caches, Preferences, ByHost, Containers, Group Containers, Logs, Saved State y recibos en /var/db/receipts.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="f2Title">Agentes y Daemons</h3>
+        <p data-i18n="f2Desc">Inspecciona LaunchAgents, LaunchDaemons y PrivilegedHelperTools y los descarga automáticamente con launchctl antes de borrarlos.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="f3Title">Drag &amp; Drop directo</h3>
+        <p data-i18n="f3Desc">Explora la lista de apps instaladas o arrastra cualquier paquete .app directamente sobre la ventana para analizarlo al instante.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="f4Title">Papelera o borrado permanente</h3>
+        <p data-i18n="f4Desc">Elige mover a la Papelera de forma segura o eliminar permanentemente, con cierre automático de la app y protección SIP para macOS.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="f5Title">Tema Claro y Oscuro</h3>
+        <p data-i18n="f5Desc">Cambia entre modo Sistema, Claro u Oscuro directamente desde la barra superior.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="f6Title">Español e Inglés</h3>
+        <p data-i18n="f6Desc">Interfaz completamente bilingüe con cambio instantáneo de idioma.</p>
+      </article>
+    </section>
+
+    <section class="donate-card">
+      <h2 data-i18n="donateTitle">Apoya el desarrollo de CleanUninstall</h2>
+      <p data-i18n="donateDesc">Si esta aplicación te ayudó a liberar espacio y mantener tu Mac impecable, puedes hacer una donación voluntaria a través de PayPal.</p>
+      <div class="paypal-box">
+        <span>PayPal:</span>
+        <code id="paypalEmail">ormayjcapote@gmail.com</code>
+        <button id="copyBtn" class="lang-btn" type="button" data-i18n="copyBtn">Copiar correo</button>
+      </div>
+      <div>
+        <a class="btn btn-primary" href="https://www.paypal.com/myaccount/transfer/homepage" target="_blank" rel="noopener" data-i18n="paypalBtn">
+          Donar con PayPal
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <p>CleanUninstall • MIT License • <a href="https://github.com/ormayjcapote/CleanUninstall">GitHub</a></p>
+    </footer>
+  </div>
+
+  <script>
+    const translations = {
+      es: {
+        heroTitle: "Desinstala apps en macOS sin dejar rastros",
+        heroSub: "Escanea y elimina el paquete .app junto con cachés, preferencias, contenedores, recibos, agentes y daemons en segundo plano de forma rápida y segura.",
+        downloadBtn: "Descargar CleanUninstall (.DMG)",
+        sourceBtn: "Ver código fuente",
+        metaNote: "macOS 13.0 Ventura o superior • Código abierto (MIT) • Gratis",
+        featuresTitle: "Diseñada para una limpieza profunda y segura",
+        f1Title: "Escaneo profundo de rastros",
+        f1Desc: "Detecta Application Support, Caches, Preferences, ByHost, Containers, Group Containers, Logs, Saved State y recibos en /var/db/receipts.",
+        f2Title: "Agentes y Daemons",
+        f2Desc: "Inspecciona LaunchAgents, LaunchDaemons y PrivilegedHelperTools y los descarga automáticamente con launchctl antes de borrarlos.",
+        f3Title: "Drag & Drop directo",
+        f3Desc: "Explora la lista de apps instaladas o arrastra cualquier paquete .app directamente sobre la ventana para analizarlo al instante.",
+        f4Title: "Papelera o borrado permanente",
+        f4Desc: "Elige mover a la Papelera de forma segura o eliminar permanentemente, con cierre automático de la app y protección SIP para macOS.",
+        f5Title: "Tema Claro y Oscuro",
+        f5Desc: "Cambia entre modo Sistema, Claro u Oscuro directamente desde la barra superior.",
+        f6Title: "Español e Inglés",
+        f6Desc: "Interfaz completamente bilingüe con cambio instantáneo de idioma.",
+        donateTitle: "Apoya el desarrollo de CleanUninstall",
+        donateDesc: "Si esta aplicación te ayudó a liberar espacio y mantener tu Mac impecable, puedes hacer una donación voluntaria a través de PayPal.",
+        copyBtn: "Copiar correo",
+        copiedBtn: "¡Copiado!",
+        paypalBtn: "Donar con PayPal"
+      },
+      en: {
+        heroTitle: "Uninstall macOS apps without leaving a trace",
+        heroSub: "Scan and remove the .app bundle along with caches, preferences, containers, receipts, background launch agents, and daemons safely and fast.",
+        downloadBtn: "Download CleanUninstall (.DMG)",
+        sourceBtn: "View Source Code",
+        metaNote: "macOS 13.0 Ventura or later • Open Source (MIT) • Free",
+        featuresTitle: "Built for deep, safe cleanup",
+        f1Title: "Deep Trace Scanning",
+        f1Desc: "Detects Application Support, Caches, Preferences, ByHost, Containers, Group Containers, Logs, Saved State, and /var/db/receipts.",
+        f2Title: "Agents & Daemons",
+        f2Desc: "Inspects LaunchAgents, LaunchDaemons, and PrivilegedHelperTools and automatically unloads them via launchctl before removal.",
+        f3Title: "Direct Drag & Drop",
+        f3Desc: "Browse installed apps or drag and drop any .app bundle onto the window to inspect its traces immediately.",
+        f4Title: "Trash or Permanent Delete",
+        f4Desc: "Choose between moving items safely to Trash or deleting permanently, with automatic app termination and macOS SIP protection.",
+        f5Title: "Light & Dark Theme",
+        f5Desc: "Switch between System, Light, or Dark appearance right from the top toolbar.",
+        f6Title: "Spanish & English",
+        f6Desc: "Fully bilingual interface with instant language switching.",
+        donateTitle: "Support CleanUninstall",
+        donateDesc: "If this app helped you free up space and keep your Mac spotless, consider making a voluntary donation via PayPal.",
+        copyBtn: "Copy email",
+        copiedBtn: "Copied!",
+        paypalBtn: "Donate with PayPal"
+      }
+    };
+
+    let currentLang = "es";
+    const langToggle = document.getElementById("langToggle");
+    const copyBtn = document.getElementById("copyBtn");
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+    }
+
+    langToggle.addEventListener("click", () => {
+      applyLanguage(currentLang === "es" ? "en" : "es");
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      const email = document.getElementById("paypalEmail").textContent;
+      await navigator.clipboard.writeText(email);
+      copyBtn.textContent = translations[currentLang].copiedBtn;
+      setTimeout(() => {
+        copyBtn.textContent = translations[currentLang].copyBtn;
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
