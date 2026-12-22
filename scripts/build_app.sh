@@ -5,9 +5,9 @@ ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT_DIR"
 
 APP_DIR="$ROOT_DIR/dist/CleanUninstall.app"
-rm -rf "$APP_DIR"
-mkdir -p "$APP_DIR/Contents/MacOS"
-mkdir -p "$APP_DIR/Contents/Resources"
+ARCH_BUILD_DIR="$ROOT_DIR/dist/arch"
+rm -rf "$APP_DIR" "$ARCH_BUILD_DIR"
+mkdir -p "$APP_DIR/Contents/MacOS" "$APP_DIR/Contents/Resources" "$ARCH_BUILD_DIR"
 
 SDK_PATH="/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk"
 if command -v xcrun >/dev/null 2>&1; then
@@ -17,28 +17,38 @@ if command -v xcrun >/dev/null 2>&1; then
     fi
 fi
 
-ARCH="$(uname -m)"
-TARGET="${ARCH}-apple-macos13.0"
+SWIFT_SOURCES=(
+    Sources/CleanUninstall/Models/AppModels.swift
+    Sources/CleanUninstall/Services/FileSizeHelper.swift
+    Sources/CleanUninstall/Services/AppScanner.swift
+    Sources/CleanUninstall/Services/TraceScanner.swift
+    Sources/CleanUninstall/Services/AppUninstaller.swift
+    Sources/CleanUninstall/Services/Localization.swift
+    Sources/CleanUninstall/ViewModels/UninstallerViewModel.swift
+    Sources/CleanUninstall/Views/AppDetailView.swift
+    Sources/CleanUninstall/Views/ContentView.swift
+    Sources/CleanUninstall/CleanUninstallApp.swift
+)
 
-echo "Compilando CleanUninstall para $TARGET usando SDK $SDK_PATH..."
+for ARCH in x86_64 arm64; do
+    TARGET="${ARCH}-apple-macos13.0"
+    echo "==> Compilando CleanUninstall para $TARGET usando SDK $SDK_PATH..."
+    swiftc -O -parse-as-library \
+        -sdk "$SDK_PATH" \
+        -target "$TARGET" \
+        -framework AppKit \
+        -framework SwiftUI \
+        -framework UniformTypeIdentifiers \
+        "${SWIFT_SOURCES[@]}" \
+        -o "$ARCH_BUILD_DIR/CleanUninstall_${ARCH}"
+done
 
-swiftc -O -parse-as-library \
-    -sdk "$SDK_PATH" \
-    -target "$TARGET" \
-    -framework AppKit \
-    -framework SwiftUI \
-    -framework UniformTypeIdentifiers \
-    Sources/CleanUninstall/Models/AppModels.swift \
-    Sources/CleanUninstall/Services/FileSizeHelper.swift \
-    Sources/CleanUninstall/Services/AppScanner.swift \
-    Sources/CleanUninstall/Services/TraceScanner.swift \
-    Sources/CleanUninstall/Services/AppUninstaller.swift \
-    Sources/CleanUninstall/Services/Localization.swift \
-    Sources/CleanUninstall/ViewModels/UninstallerViewModel.swift \
-    Sources/CleanUninstall/Views/AppDetailView.swift \
-    Sources/CleanUninstall/Views/ContentView.swift \
-    Sources/CleanUninstall/CleanUninstallApp.swift \
-    -o "$APP_DIR/Contents/MacOS/CleanUninstall"
+echo "==> Combinando binario Universal (x86_64 + arm64) con lipo..."
+lipo -create \
+    "$ARCH_BUILD_DIR/CleanUninstall_x86_64" \
+    "$ARCH_BUILD_DIR/CleanUninstall_arm64" \
+    -output "$APP_DIR/Contents/MacOS/CleanUninstall"
+rm -rf "$ARCH_BUILD_DIR"
 
 chmod +x "$APP_DIR/Contents/MacOS/CleanUninstall"
 
@@ -70,7 +80,12 @@ cat > "$APP_DIR/Contents/Info.plist" << 'EOF'
     <key>CFBundleShortVersionString</key>
     <string>1.0.0</string>
     <key>CFBundleVersion</key>
-    <string>1</string>
+    <string>2</string>
+    <key>LSArchitecturePriority</key>
+    <array>
+        <string>arm64</string>
+        <string>x86_64</string>
+    </array>
     <key>LSMinimumSystemVersion</key>
     <string>13.0</string>
     <key>NSHighResolutionCapable</key>
@@ -81,4 +96,8 @@ cat > "$APP_DIR/Contents/Info.plist" << 'EOF'
 </plist>
 EOF
 
-echo "Paquete .app creado en: $APP_DIR"
+echo "==> Firmando paquete (ad-hoc)..."
+codesign --force --deep --sign - "$APP_DIR"
+lipo -info "$APP_DIR/Contents/MacOS/CleanUninstall"
+
+echo "Paquete Universal .app creado en: $APP_DIR"
