@@ -6,6 +6,7 @@
 
   <p>
     <img src="https://img.shields.io/badge/macOS-13.0%2B-blue?logo=apple" alt="macOS 13.0+" />
+    <img src="https://img.shields.io/badge/Arch-Universal%20(Intel%20%2B%20Apple%20Silicon)-1479f2?logo=apple&logoColor=white" alt="Universal Intel + Apple Silicon" />
     <img src="https://img.shields.io/badge/Swift-5.8%2B-orange?logo=swift" alt="Swift 5.8+" />
     <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License" />
     <a href="https://ormayjcapote.github.io/CleanUninstall/">
@@ -14,8 +15,9 @@
   </p>
 
   <p>
-    <a href="https://github.com/ormayjcapote/CleanUninstall/releases/latest">Descargar .DMG</a> •
+    <a href="https://github.com/ormayjcapote/CleanUninstall/releases/latest">Descargar .DMG Universal</a> •
     <a href="https://ormayjcapote.github.io/CleanUninstall/">Sitio Web</a> •
+    <a href="https://ormayjcapote.github.io/">Todas las Apps</a> •
     <a href="#características--features">Características</a> •
     <a href="#apoya-el-proyecto--support">Donar</a>
   </p>
@@ -49,8 +51,8 @@
 
 ## Instalación / Installation
 
-### Opción 1: Instalador `.dmg` (Recomendado)
-1. Descarga la última versión desde [GitHub Releases](https://github.com/ormayjcapote/CleanUninstall/releases/latest) (`CleanUninstall-1.0.0.dmg`).
+### Opción 1: Instalador Universal `.dmg` (Recomendado — Intel + Apple Silicon)
+1. Descarga la última versión desde [GitHub Releases](https://github.com/ormayjcapote/CleanUninstall/releases/latest) (`CleanUninstall-1.0.0.dmg`, binario Universal `x86_64` + `arm64`).
 2. Abre el archivo `.dmg` y arrastra **CleanUninstall.app** a la carpeta **Applications**.
 
 ### Opción 2: Compilar desde el código fuente
@@ -81,3 +83,7 @@ También puedes usar el botón **Donar / Donate** integrado dentro de la aplicac
 ## Licencia / License
 
 Distribuido bajo la licencia MIT. Consulta [LICENSE](LICENSE) para más información.
+
+---
+
+🌐 **Más apps gratuitas y open source / More free macOS apps:** [ormayjcapote.github.io](https://ormayjcapote.github.io/)
